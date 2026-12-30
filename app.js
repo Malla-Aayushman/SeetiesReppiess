@@ -448,7 +448,7 @@ function renderDashboard() {
     : "—";
   document.getElementById("first-use-guide").classList.toggle(
     "hidden",
-    store.exercises.length > 0,
+    store.sessions.length > 0,
   );
   const grid = document.getElementById("muscle-grid");
   grid.innerHTML = "";
@@ -472,8 +472,6 @@ function openFirstWorkoutGuide() {
   if (firstTile) firstTile.focus({ preventScroll: true });
 }
 
-document.getElementById("first-use-start")
-  .addEventListener("click", openFirstWorkoutGuide);
 document.getElementById("log-empty-start")
   .addEventListener("click", openFirstWorkoutGuide);
 /* ═══════════════════════════════════════════

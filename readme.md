@@ -80,8 +80,8 @@ during page load and expects those elements to exist.
 ## User-facing features
 
 - **Home/dashboard:** training streak, lifetime and recent session counts,
-  latest personal record, and eight muscle-group shortcuts. New users see a
-  short guide to adding their first exercise.
+  latest personal record, and eight muscle-group shortcuts. A helpful card
+  appears until the user logs their first workout.
   Matching illustrations are stored in `parts/`; `MG_IMAGES` in `app.js`
   maps each group to its PNG, and shared square sizing keeps them aligned.
 - **Muscle groups:** Chest, Back, Shoulders, Legs, Biceps, Triceps, Core, and
