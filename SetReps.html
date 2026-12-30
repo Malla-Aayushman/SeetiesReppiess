@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SetReps — Gym Progress Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">SET<span>REPS</span></div>
+      <div class="user-box" id="user-box">
+        <button class="user-chip" id="user-chip" type="button" title="Account" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu">
+          <span class="user-avatar" id="user-avatar">?</span>
+          <span class="user-name" id="user-name">—</span>
+          <span class="user-caret">▾</span>
+        </button>
+        <div class="user-menu hidden" id="user-menu">
+          <button class="user-menu-item" id="menu-stats" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16" /><rect x="7" y="11" width="3" height="5" rx=".5" /><rect x="12" y="8" width="3" height="8" rx=".5" /><rect x="17" y="5" width="3" height="11" rx=".5" /></svg>
+            <span>View stats</span>
+          </button>
+          <button class="user-menu-item" id="menu-edit" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M3.5 19c.5-3.3 2.4-5 5.5-5 1.7 0 3 .5 4 1.4M15 17l4.8-4.8 2 2L17 21l-2.5.5z" /></svg>
+            <span>Edit account</span>
+          </button>
+          <div class="user-menu-divider" aria-hidden="true"></div>
+          <button class="user-menu-item user-menu-item-danger" id="menu-logout" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3" /><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" /></svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" type="button" data-view="dashboard" aria-current="page">Home</button>
+      <button class="tab" type="button" data-view="group" hidden id="tab-group">
+        Group
+      </button>
+      <button class="tab" type="button" data-view="log">Log</button>
+      <button class="tab" type="button" data-view="progress">Progress</button>
+      <button class="tab" type="button" data-view="insights">Insights</button>
+    </nav>
+  </div>
+
+  <div class="app-status" id="app-loading" role="status">Loading your workouts…</div>
+  <div class="app-error hidden" id="app-error" role="alert">
+    <span id="app-error-message"></span>
+    <button class="btn-ghost" id="app-retry" type="button">Retry</button>
+  </div>
+  <div class="sync-status hidden" id="sync-status" role="status" aria-live="polite">
+    <span id="sync-message"></span>
+    <button class="btn-ghost hidden" id="sync-retry" type="button">Retry sync</button>
+  </div>
+
+  <main class="app hidden" id="app-shell">
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="view active" id="view-dashboard">
+      <div class="dash-header">
+        <p class="dash-date" id="dash-date"></p>
+        <p class="dash-streak">
+          Streak: <span class="num" id="dash-streak-num">0</span> days
+        </p>
+      </div>
+      <div class="quickstats">
+        <div class="qstat">
+          <div class="q-label">Total sessions</div>
+          <div class="q-val" id="dash-total">0</div>
+        </div>
+        <div class="qstat">
+          <div class="q-label">This week</div>
+          <div class="q-val" id="dash-week">0</div>
+        </div>
+        <div class="qstat">
+          <div class="q-label">Latest PR</div>
+          <div class="q-val q-val-pr" id="dash-pr">—</div>
+        </div>
+      </div>
+      <div class="first-use-guide hidden" id="first-use-guide">
+        <strong>Start your first workout</strong>
+        <p>Choose a muscle group, add an exercise, then open it to record your sets.</p>
+        <button class="btn-ghost" id="first-use-start" type="button">Choose a muscle group</button>
+      </div>
+      <div class="card-title">Choose a muscle group</div>
+      <div class="muscle-grid" id="muscle-grid"></div>
+    </div>
+
+    <!-- ═══ GROUP DETAIL ═══ -->
+    <div class="view" id="view-group">
+      <button class="back-link" id="group-back" type="button">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h14" /></svg>
+        <span>back to home</span>
+      </button>
+      <div class="group-header">
+        <div id="gh-icon"></div>
+        <h2 id="gh-name">Chest</h2>
+      </div>
+      <div id="group-ex-list"></div>
+      <!-- add button row -->
+      <div class="add-ex-row">
+        <button class="add-ex-toggle" id="add-ex-toggle" type="button" title="Add exercise" aria-label="Add exercise" aria-expanded="false" aria-controls="add-ex-panel">
+          +
+        </button>
+        <span class="add-ex-hint" id="add-ex-hint">Add an exercise to this group</span>
+      </div>
+      <div id="add-ex-panel" class="add-ex-panel hidden">
+        <div class="panel-title">Pick a suggestion or name your own</div>
+        <div class="suggestion-grid" id="suggestion-grid"></div>
+        <div class="add-ex-custom">
+          <input type="text" id="group-custom-name" aria-label="Custom exercise name" placeholder="Or type your own exercise name…" />
+          <button class="btn" id="group-custom-add" type="button">
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LOG ═══ -->
+    <div class="view" id="view-log">
+      <div class="card hidden" id="log-empty-state">
+        <div class="card-title">No exercises yet</div>
+        <p>Add an exercise before logging a workout. Pick a muscle group and choose one to get started.</p>
+        <button class="btn" id="log-empty-start" type="button">Choose a muscle group</button>
+      </div>
+      <div class="card" id="log-form-card">
+        <div class="card-title">Session</div>
+        <div class="field-row">
+          <div class="field field-log-exercise">
+            <label for="log-exercise">Exercise</label>
+            <select id="log-exercise"></select>
+          </div>
+          <div class="field field-log-date">
+            <label for="log-date">Date</label>
+            <input type="date" id="log-date" />
+          </div>
+        </div>
+        <!-- previous workout banner -->
+        <div id="prev-banner" class="prev-banner hidden">
+          <div class="pb-title">Last workout</div>
+          <div class="pb-sets" id="prev-banner-sets"></div>
+          <div class="pb-note">Set fields start with these values. Change them if needed.</div>
+        </div>
+        <div id="existing-session-banner" class="existing-session-banner hidden" role="status">
+          <span id="existing-session-message"></span>
+          <button class="btn-ghost" id="edit-existing-session" type="button">Edit existing</button>
+        </div>
+        <div class="set-header-row">
+          <span class="sh-label"></span><span class="sh-col">Weight</span><span class="sh-col">Reps</span><span
+            class="sh-rm"></span>
+        </div>
+        <div id="set-rows"></div>
+        <button class="btn-ghost" id="add-set-btn" type="button">
+          + Add set
+        </button>
+        <div class="btn-row">
+          <button class="btn" id="save-session-btn">Save session</button>
+          <button class="btn-ghost hidden" id="cancel-edit-btn" type="button">Cancel edit</button>
+        </div>
+      </div>
+      <div class="card" id="log-history-card">
+        <div class="card-title" id="history-title">History</div>
+        <div id="history-list"></div>
+      </div>
+    </div>
+
+    <!-- ═══ PROGRESS ═══ -->
+    <div class="view" id="view-progress">
+      <div class="card">
+        <div class="ex-select-row progress-ex-select">
+          <label class="sr-only" for="progress-exercise">Exercise for progress</label>
+          <select id="progress-exercise"></select>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="s-label">First est. 1RM</div>
+            <div class="s-val" id="st-first">—</div>
+            <div class="s-sub" id="st-first-date">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Best est. 1RM</div>
+            <div class="s-val up" id="st-best">—</div>
+            <div class="s-sub" id="st-best-date">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Improvement</div>
+            <div class="s-val" id="st-delta">—</div>
+            <div class="s-sub" id="st-delta-pct">—</div>
+          </div>
+        </div>
+        <div class="chart-wrap progress-chart-wrap">
+          <svg id="progress-chart" role="group" aria-label="Estimated one-rep-max progress chart. Use the arrow keys to inspect workout points." viewBox="0 0 320 220"></svg>
+          <div class="chart-point-detail" id="progress-point-detail" role="status" aria-live="polite">
+            <span class="chart-point-date" id="progress-point-date">Select a point to see its workout date.</span>
+            <strong class="chart-point-value" id="progress-point-value"></strong>
+          </div>
+        </div>
+        <div class="note">
+          Chart plots estimated 1RM (Epley: weight × (1 + reps/30)) per
+          session.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Compare two dates</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cmp-a">Earlier</label><select id="cmp-a"></select>
+          </div>
+          <div class="field">
+            <label for="cmp-b">Later</label><select id="cmp-b"></select>
+          </div>
+        </div>
+        <div id="cmp-result"></div>
+      </div>
+    </div>
+
+    <!-- ═══ INSIGHTS ═══ -->
+    <div class="view" id="view-insights">
+      <!-- muscle group progress chart -->
+      <div class="mg-graph-card">
+        <div class="mg-graph-header">
+          <span class="mg-graph-title">Muscle group progress</span>
+          <div class="mg-toggle-row">
+            <button class="mg-toggle active" data-range="week">Week</button>
+            <button class="mg-toggle" data-range="month">Month</button>
+            <button class="mg-toggle" data-range="all">All time</button>
+          </div>
+        </div>
+        <div class="mg-group-row" id="mg-group-btns"></div>
+        <div class="chart-wrap chart-wrap-tight mg-chart-wrap">
+          <svg id="mg-chart" role="group" aria-label="Training volume by date chart. Use the arrow keys to inspect workout points." viewBox="0 0 320 220"></svg>
+          <div class="chart-point-detail" id="mg-point-detail" role="status" aria-live="polite">
+            <span class="chart-point-date" id="mg-point-date">Select a point to see its workout date.</span>
+            <strong class="chart-point-value" id="mg-point-value"></strong>
+          </div>
+        </div>
+        <div class="note">Training volume is the total of weight × reps for every set in the selected muscle group on each date.</div>
+      </div>
+      <!-- auto-insights -->
+      <div class="card-title insights-title">Auto-analysis</div>
+      <div id="insights-list"></div>
+    </div>
+
+    <!-- ═══ PROFILE ═══ -->
+    <div class="view" id="view-profile">
+      <div class="card profile-card">
+        <div class="profile-card-header">
+          <button class="profile-edit-toggle" id="profile-edit-toggle" type="button" aria-label="Edit stats" title="Edit stats" aria-expanded="false" aria-controls="profile-edit-panel">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2z" /></svg>
+          </button>
+          <div class="card-title" tabindex="-1">Your stats</div>
+        </div>
+        <dl class="profile-stat-grid" id="profile-display">
+          <div class="profile-stat">
+            <dt>Bodyweight</dt>
+            <dd id="profile-stat-weight">Not set</dd>
+          </div>
+          <div class="profile-stat">
+            <dt>Height</dt>
+            <dd id="profile-stat-height">Not set</dd>
+          </div>
+          <div class="profile-stat">
+            <dt>Age</dt>
+            <dd id="profile-stat-age">Not set</dd>
+          </div>
+          <div class="profile-stat">
+            <dt>Sex</dt>
+            <dd id="profile-stat-sex">Male</dd>
+          </div>
+          <div class="profile-stat">
+            <dt>Units</dt>
+            <dd id="profile-stat-units">kg / cm</dd>
+          </div>
+        </dl>
+        <div class="profile-edit-panel hidden" id="profile-edit-panel">
+          <div class="profile-edit-title">Edit your stats</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-weight">Bodyweight</label>
+              <input type="number" id="p-weight" placeholder="70" min="20" max="500" step=".1" aria-describedby="p-weight-error" />
+              <span class="field-error" id="p-weight-error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-height" id="p-height-label">Height (cm)</label>
+              <input type="number" id="p-height" placeholder="175" min="60" max="250" step=".1" aria-describedby="p-height-error" />
+              <span class="field-error" id="p-height-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="p-age">Age</label>
+              <input type="number" id="p-age" placeholder="25" min="5" max="80" step="1" aria-describedby="p-age-error" />
+              <span class="field-error" id="p-age-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="p-sex">Sex</label><select id="p-sex">
+                <option value="m">Male</option>
+                <option value="f">Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p-units">Units</label>
+              <select id="p-units">
+                <option value="kg">kg / cm</option>
+                <option value="lb">lb / in</option>
+              </select>
+              <small class="field-help">Changing units converts saved measurements and workout weights.</small>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="save-profile-btn" type="button">Save stats</button>
+            <button class="btn-ghost" id="cancel-profile-edit" type="button">Cancel</button>
+            <button class="btn-ghost" id="reset-profile-btn" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue hidden" id="app-scroll-cue" aria-hidden="true">Scroll for more ↓</div>
+  </main>
+  <!-- /app -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ═══ EDIT PROFILE MODAL ═══ -->
+  <div class="modal-overlay hidden" id="edit-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" tabindex="-1">
+      <div class="modal-title" id="edit-modal-title">Edit account</div>
+      <div class="modal-body modal-body-compact">
+
+        <label class="m-wrap">
+          <span class="m-label">New name</span>
+          <input type="text" id="edit-name" class="m-field" />
+        </label>
+
+        <label class="m-wrap">
+          <span class="m-label">New password</span>
+          <input type="password" id="edit-pass" class="m-field" placeholder="Leave blank to keep current" />
+        </label>
+
+        <div class="m-error" id="edit-error"></div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-ghost" id="edit-cancel">Cancel</button>
+        <button class="btn" id="edit-save">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
