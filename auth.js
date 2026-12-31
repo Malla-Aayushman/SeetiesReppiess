@@ -36,9 +36,25 @@
       return;
     }
     if (mode === "register") {
-      if (!/^[A-Za-z0-9_. -]{4,20}$/.test(username)) {
-        showError("Username must be 4–20 characters. Use letters, numbers, spaces, periods, underscores, or hyphens.", usernameInput);
+      if (username.length < 4) {
+        showError("Username must be at least 4 characters.", usernameInput);
         return;
+      }
+
+      if (username.length > 20) {
+        showError("Username cannot be longer than 20 characters.", usernameInput);
+        return;
+      }
+
+      if (!/[A-Za-z]/.test(username)) {
+        showError("Username must include at least one letter.", usernameInput);
+        return;
+      }
+
+      if (!/^[A-Za-z0-9_]+$/.test(username)) {
+        showError("Username can only contain letters, numbers, and underscores. No spaces or other symbols.", usernameInput);
+        return;
+
       }
       if ([...password].length < 4) {
         showError("Please use at least 4 characters for your password.", passwordInput);
@@ -79,3 +95,4 @@
     }
   });
 })();
+// hello there
