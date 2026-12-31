@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="JQPo7eqOpHXogtNI874G">
+    <mxGraphModel dx="1081" dy="721" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rak3r97InQKcUq6ShkcY-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;strokeWidth=2;strokeColor=#315b7e;fillColor=#ffffff;" value="&lt;div style=&quot;font-size:20px;font-weight:bold;text-align:center;padding:9px;background-color:#dceaf7;border-bottom:2px solid #315b7e;&quot;&gt;Presentation Tier — Browser&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:12px 28px;line-height:1.55;font-size:15px;&quot;&gt;SetReps.html • login.php • register.php&lt;br&gt;app.js • auth.js • styles.css • auth.css&lt;br&gt;parts/ images • Google Fonts&lt;br&gt;localStorage: ironledger_v3_user_&amp;lt;user-id&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="365" x="259" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="rak3r97InQKcUq6ShkcY-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;strokeWidth=2;strokeColor=#437653;fillColor=#ffffff;" value="&lt;div style=&quot;font-size:20px;font-weight:bold;text-align:center;padding:9px;background-color:#e3f1e8;border-bottom:2px solid #437653;&quot;&gt;Application Tier — PHP&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:12px 28px;line-height:1.55;font-size:15px;&quot;&gt;auth.php • db.php&lt;br&gt;api/session.php • api/register.php • api/login.php • api/logout.php&lt;br&gt;api/data.php • api/profile.php • api/account.php&lt;/div&gt;" vertex="1">
+          <mxGeometry height="144.91" width="488.31" x="194" y="415.09000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="rak3r97InQKcUq6ShkcY-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;strokeWidth=2;strokeColor=#a36c23;fillColor=#ffffff;" value="&lt;div style=&quot;font-size:20px;font-weight:bold;text-align:center;padding:9px;background-color:#f7ead5;border-bottom:2px solid #a36c23;&quot;&gt;Data Tier — MySQL / MariaDB&lt;/div&gt;&lt;div style=&quot;text-align:center;padding:18px;font-size:16px;&quot;&gt;Database: setreps&lt;br&gt;Schema: setreps.sql&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129.91" width="308.31" x="284" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="rak3r97InQKcUq6ShkcY-4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#536477;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=14;fontColor=#364656;labelBackgroundColor=#ffffff;" value="Same-origin JSON requests • PHP session cookie">
+          <mxGeometry relative="1" x="-0.1943" y="-2" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="439.3700000000001" y="390" />
+              <mxPoint x="443.57000000000016" y="390" />
+            </Array>
+            <mxPoint x="439.4000000000001" y="320" as="sourcePoint" />
+            <mxPoint x="443.60000000000014" y="415.09000000000003" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rak3r97InQKcUq6ShkcY-5" edge="1" parent="1" source="rak3r97InQKcUq6ShkcY-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#536477;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=14;fontColor=#364656;labelBackgroundColor=#ffffff;" target="rak3r97InQKcUq6ShkcY-3" value="PDO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
