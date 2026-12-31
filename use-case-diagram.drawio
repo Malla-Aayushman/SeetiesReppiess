@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="setreps-use-cases" name="SetReps Use Case Diagram">
+    <mxGraphModel dx="2252" dy="1502" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="850" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=top;spacingTop=16;fontSize=22;fontStyle=1;strokeWidth=2;strokeColor=#263648;fillColor=none;" value="SetReps" vertex="1">
+          <mxGeometry height="740" width="635" x="290" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="guest" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=17;" value="Guest User" vertex="1">
+          <mxGeometry height="120" width="90" x="90" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="registered" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=17;" value="Registered User" vertex="1">
+          <mxGeometry height="120" width="120" x="1080" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="register" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="Register Account" vertex="1">
+          <mxGeometry height="65" width="230" x="350" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="View Dashboard" vertex="1">
+          <mxGeometry height="70" width="230" x="614.72" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="iL-tdbqquRqkHZUSmlz8-12" edge="1" parent="1" source="login" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;flowAnimation=0;orthogonal=0;endArrow=none;endFill=0;entryX=0;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.554;exitY=0.017;exitDx=0;exitDy=0;exitPerimeter=0;" target="registered">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="login" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="Log In" vertex="1">
+          <mxGeometry height="65" width="230" x="350" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="iL-tdbqquRqkHZUSmlz8-11" edge="1" parent="1" source="workout" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="workout" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="Log Workout Session" vertex="1">
+          <mxGeometry height="70" width="230" x="614.72" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="logout" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="Log Out" vertex="1">
+          <mxGeometry height="65" width="230" x="360" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="history" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="View Workout History" vertex="1">
+          <mxGeometry height="70" width="230" x="614.72" y="293" as="geometry" />
+        </mxCell>
+        <mxCell id="exercises" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="Manage Exercises" vertex="1">
+          <mxGeometry height="70" width="230" x="614.72" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="progress" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="Compare Progress" vertex="1">
+          <mxGeometry height="70" width="230" x="614.72" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="profile" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="Update Profile" vertex="1">
+          <mxGeometry height="70" width="230" x="614.72" y="497" as="geometry" />
+        </mxCell>
+        <mxCell id="insights" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=16;strokeWidth=2;strokeColor=#315b7e;fillColor=#edf4fb;" value="View Insights" vertex="1">
+          <mxGeometry height="70" width="230" x="614.72" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="guest-register" edge="1" parent="1" source="guest" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="guest-login" edge="1" parent="1" source="guest" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-dashboard" edge="1" parent="1" source="registered" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-workout" edge="1" parent="1" source="registered" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="workout">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="220" />
+            </Array>
+            <mxPoint x="1080" y="180" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-logout" edge="1" parent="1" source="registered" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;entryX=0.783;entryY=0.154;entryDx=0;entryDy=0;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryPerimeter=0;" target="logout">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="180" as="sourcePoint" />
+            <mxPoint x="530.0005702108352" y="363.2432538740885" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-history" edge="1" parent="1" source="registered" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=0;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.001;entryY=0.475;entryDx=0;entryDy=0;entryPerimeter=0;" target="history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-exercises" edge="1" parent="1" source="registered" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=0;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.99;entryY=0.43;entryDx=0;entryDy=0;entryPerimeter=0;" target="exercises">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1060" y="270" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-progress" edge="1" parent="1" source="registered" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=0;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="progress">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="260" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-profile" edge="1" parent="1" source="registered" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;exitX=0;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.992;entryY=0.456;entryDx=0;entryDy=0;entryPerimeter=0;" target="profile">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1064.72" y="254.67088607594928" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-insights" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=1.5;strokeColor=#263648;endArrow=none;startArrow=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="insights">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080.003018867924" y="255" as="sourcePoint" />
+            <mxPoint x="755.1391570070882" y="690.8657034476245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iL-tdbqquRqkHZUSmlz8-14" edge="1" parent="1" source="system" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
